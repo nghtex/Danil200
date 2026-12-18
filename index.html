@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Код &amp; Практика — НППК</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --p: #4f46e5; --p-dark: #4338ca; --p-bg: #eef2ff;
+      --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0;
+      --ok-bg: #ecfdf5; --ok: #047857; --err: #ef4444; --r: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header { position: sticky; top: 0; z-index: 9; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .logo i { width: 38px; height: 38px; border-radius: 10px; background: var(--p); color: #fff; font-style: normal; font-family: 'JetBrains Mono', monospace; display: grid; place-items: center; font-size: 13px; }
+    .logo small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+    nav { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+    nav a:hover { color: var(--p); }
+    .burger { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 18px; cursor: pointer; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 11px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; transition: .15s; }
+    .btn-p { background: var(--p); color: #fff; }
+    .btn-p:hover { background: var(--p-dark); }
+    .btn-s { background: var(--card); border-color: var(--line); }
+    .btn-o { background: var(--card); border-color: var(--line); color: var(--p); width: 100%; }
+    .btn-o:hover { background: var(--p-bg); border-color: var(--p); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    .hero { padding: 52px 0; }
+    .hero-grid, .form-box { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--p-bg); color: var(--p); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    h1 { font-size: 42px; line-height: 1.12; letter-spacing: -.02em; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .panel, .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+    .dots { display: flex; gap: 6px; margin-bottom: 14px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #fb7185; }
+    .dots span:nth-child(2) { background: #fbbf24; }
+    .dots span:nth-child(3) { background: #34d399; }
+    pre { background: var(--text); color: #e2e8f0; padding: 18px; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; overflow-x: auto; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .stat b { font-size: 17px; display: block; }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    section { padding: 56px 0; }
+    .alt { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--p); margin-bottom: 6px; }
+    h2 { font-size: 30px; letter-spacing: -.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); max-width: 620px; margin-bottom: 28px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .alt .card { background: var(--bg); }
+    .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; margin-bottom: 12px; }
+    .g { background: var(--ok-bg); color: var(--ok); }
+    .b { background: var(--p-bg); color: var(--p); }
+    .y { background: #fffbeb; color: #b45309; }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .card ul { list-style: none; margin-bottom: 20px; font-size: 14px; }
+    .card li { padding-left: 16px; position: relative; margin-bottom: 8px; }
+    .card li::before { content: "•"; position: absolute; left: 0; color: var(--p); font-weight: 700; }
+    .day { font-size: 12px; font-weight: 700; color: var(--p); text-transform: uppercase; }
+    .time { font-size: 21px; font-weight: 800; margin: 4px 0 6px; }
+
+    .form-box { padding: 34px; align-items: start; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 14px; background: var(--bg); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p); background: #fff; }
+    .err { border-color: var(--err) !important; }
+    .msg { font-size: 12px; color: var(--err); min-height: 16px; margin-top: 3px; }
+    .ok-box { display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); font-size: 14px; }
+
+    footer { border-top: 1px solid var(--line); background: var(--card); padding: 24px 0; font-size: 13px; color: var(--muted); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .form-box, .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; gap: 0; padding: 8px 20px 16px; }
+      nav.open { display: flex; }
+      nav a { padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+      .burger { display: block; }
+    }
+    @media (max-width: 560px) {
+      .fields { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <a href="#" class="logo"><i>&lt;/&gt;</i><span>Код &amp; Практика<small>НППК • Кружок программирования</small></span></a>
+      <nav id="menu">
+        <a href="#about">О кружке</a>
+        <a href="#dirs">Направления</a>
+        <a href="#sched">Расписание</a>
+        <a href="#form">Запись</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="#form" class="btn btn-p btn-sm">Записаться</a>
+        <button class="burger" id="burger" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="badge">ГБПОУ НСО «Новосибирский профессионально-педагогический колледж»</div>
+          <h1>Кружок по программированию в НППК</h1>
+          <p class="lead">Практическое пространство для студентов колледжа: основы веб-разработки, чистый код, алгоритмы и командные проекты.</p>
+          <div class="actions">
+            <a href="#form" class="btn btn-p">Записаться в кружок</a>
+            <a href="#dirs" class="btn btn-s">Смотреть направления</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <pre><code>const club = {
+  college: "НППК, Новосибирск",
+  level: "От новичка до проекта",
+  practice: true
+};</code></pre>
+          <div class="stats">
+            <div class="stat"><b>0 опыта</b><span>Подойдёт для старта с нуля</span></div>
+            <div class="stat"><b style="color:var(--p)">Практика</b><span>Мини-проекты на каждом этапе</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="about">
+      <div class="wrap">
+        <div class="tag">О кружке</div>
+        <h2>Почему студентам удобно начинать здесь</h2>
+        <p class="sub">Сложные темы объясняются простым языком, а теория сразу закрепляется на практике.</p>
+        <div class="grid-3">
+          <div class="card"><h3>Понятно с нуля</h3><p>Начинаем с базовых понятий и постепенно переходим к реальным задачам.</p></div>
+          <div class="card"><h3>Живая практика</h3><p>На каждом занятии пишем код, разбираем ошибки и собираем мини-проекты.</p></div>
+          <div class="card"><h3>Команда и поддержка</h3><p>Помощь преподавателя и старшекурсников при работе над проектами.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dirs">
+      <div class="wrap">
+        <div class="tag">Направления</div>
+        <h2>Выберите, что хотите изучать</h2>
+        <p class="sub">Можно начать с одного направления или постепенно попробовать все.</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill g">Логика и автоматизация</span>
+            <h3>Python и алгоритмы</h3>
+            <p>Переменные, условия, циклы, функции, структуры данных и базовые алгоритмы.</p>
+            <ul>
+              <li>Разбор типовых алгоритмических задач</li>
+              <li>Обработка данных и небольшие утилиты</li>
+              <li>Подготовка к учебным и олимпиадным задачам</li>
+            </ul>
+            <button type="button" class="btn btn-o pick" data-dir="Python и алгоритмы">Выбрать направление</button>
+          </article>
+          <article class="card">
+            <span class="pill b">Интерфейсы и сайты</span>
+            <h3>Веб-разработка</h3>
+            <p>Создание адаптивных сайтов: вёрстка, стилизация макетов и интерактив на JavaScript.</p>
+            <ul>
+              <li>Структура страницы на HTML5</li>
+              <li>Дизайн и мобильная адаптация на CSS3</li>
+              <li>Формы и интерактивные элементы на JS</li>
+            </ul>
+            <button type="button" class="btn btn-o pick" data-dir="Веб-разработка (HTML, CSS, JS)">Выбрать направление</button>
+          </article>
+          <article class="card">
+            <span class="pill y">Командная работа</span>
+            <h3>Основы разработки и проекты</h3>
+            <p>Путь от идеи до продукта: задачи, версии кода, отладка, тестирование и защита.</p>
+            <ul>
+              <li>Декомпозиция задачи и этапы создания</li>
+              <li>Проверка качества и отладка кода</li>
+              <li>Подготовка к защите проектов в колледже</li>
+            </ul>
+            <button type="button" class="btn btn-o pick" data-dir="Основы разработки и проекты">Выбрать направление</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="sched">
+      <div class="wrap">
+        <div class="tag">Расписание</div>
+        <h2>Когда проходят занятия</h2>
+        <p class="sub">Занятия проходят после пар в компьютерных классах НППК.</p>
+        <div class="grid-3">
+          <div class="card"><div class="day">Вторник</div><div class="time">15:30 – 17:00</div><h3>Python и алгоритмы</h3><p style="margin:0">Компьютерный класс • очно</p></div>
+          <div class="card"><div class="day">Четверг</div><div class="time">15:30 – 17:00</div><h3>Веб-разработка</h3><p style="margin:0">Компьютерный класс • очно</p></div>
+          <div class="card"><div class="day">Пятница</div><div class="time">15:00 – 16:30</div><h3>Основы разработки и проекты</h3><p style="margin:0">Проектная мастерская • командный формат</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="form">
+      <div class="wrap">
+        <div class="panel form-box">
+          <div>
+            <div class="tag">Быстрая запись</div>
+            <h2>Оставьте заявку на участие</h2>
+            <p class="sub" style="margin-bottom:16px">Без бумажных анкет: заполните форму, и мы добавим вас в чат группы.</p>
+            <p style="font-size:14px;color:var(--muted)">✓ Бесплатно для студентов НППК (1–4 курсы)<br>✓ Можно со своим ноутбуком или на ПК в классе</p>
+          </div>
+          <form id="signup" novalidate>
+            <div class="fields">
+              <div>
+                <label for="name">Имя и фамилия *</label>
+                <input id="name" placeholder="Иван Петров" />
+                <div class="msg" id="nameErr"></div>
+              </div>
+              <div>
+                <label for="grp">Группа *</label>
+                <input id="grp" placeholder="100/1" />
+                <div class="msg" id="grpErr"></div>
+              </div>
+              <div>
+                <label for="contact">Телефон или Telegram *</label>
+                <input id="contact" placeholder="@username или +7..." />
+                <div class="msg" id="contactErr"></div>
+              </div>
+              <div>
+                <label for="dir">Направление *</label>
+                <select id="dir">
+                  <option value="">Выберите направление</option>
+                  <option value="Python и алгоритмы">Python и алгоритмы</option>
+                  <option value="Веб-разработка (HTML, CSS, JS)">Веб-разработка (HTML, CSS, JS)</option>
+                  <option value="Основы разработки и проекты">Основы разработки и проекты</option>
+                </select>
+                <div class="msg" id="dirErr"></div>
+              </div>
+              <div class="full">
+                <label for="note">Комментарий (необязательно)</label>
+                <textarea id="note" rows="2" placeholder="Опыт или вопросы"></textarea>
+              </div>
+              <div class="full"><button type="submit" class="btn btn-p" style="width:100%">Отправить заявку</button></div>
+            </div>
+            <div class="ok-box" id="ok"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span><strong>Код &amp; Практика</strong> — ГБПОУ НСО «Новосибирский профессионально-педагогический колледж»</span>
+      <span>Новосибирск, 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.getElementById("menu");
+    document.getElementById("burger").onclick = () => menu.classList.toggle("open");
+    menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.classList.remove("open"));
+
+    const dirSel = document.getElementById("dir");
+    document.querySelectorAll(".pick").forEach(btn => {
+      btn.onclick = () => {
+        dirSel.value = btn.dataset.dir;
+        document.getElementById("dirErr").textContent = "";
+        dirSel.classList.remove("err");
+        document.getElementById("form").scrollIntoView({ behavior: "smooth" });
+      };
+    });
+
+    const signup = document.getElementById("signup");
+    const ok = document.getElementById("ok");
+    const check = (id, cond, text) => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(id + "Err");
+      el.classList.toggle("err", !cond);
+      err.textContent = cond ? "" : text;
+      return cond;
+    };
+
+    signup.onsubmit = e => {
+      e.preventDefault();
+      ok.style.display = "none";
+      const name = document.getElementById("name").value.trim();
+      const grp = document.getElementById("grp").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const dir = dirSel.value;
+
+      if (
+        check("name", name.length >= 2, "Введите имя и фамилию") &
+        check("grp", grp.length >= 2, "Укажите группу") &
+        check("contact", contact.length >= 4, "Укажите контакт") &
+        check("dir", Boolean(dir), "Выберите направление")
+      ) {
+        ok.innerHTML = `<strong>Заявка отправлена!</strong> Спасибо, ${name} (${grp}) — направление «${dir}».`;
+        ok.style.display = "block";
+        signup.reset();
+      }
+    };
+  </script>
+</body>
+</html>
